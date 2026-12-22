@@ -6,7 +6,7 @@ import api from '../services/api'
 const ADMIN_TOKEN_KEY = 'adminToken'
 
 function PaymentAdminPage() {
-  const [token] = useState(localStorage.getItem(ADMIN_TOKEN_KEY) || '')
+  const [token, setToken] = useState(localStorage.getItem(ADMIN_TOKEN_KEY) || '')
   const [appointments, setAppointments] = useState([])
   const [loading, setLoading] = useState(true)
   const [busyId, setBusyId] = useState('')
@@ -14,12 +14,27 @@ function PaymentAdminPage() {
   const [success, setSuccess] = useState('')
   const authConfig = { headers: { Authorization: `Bearer ${token}` } }
 
+  useEffect(() => {
+    function syncToken() { setToken(localStorage.getItem(ADMIN_TOKEN_KEY) || '') }
+    window.addEventListener('storage', syncToken)
+    window.addEventListener('admin-auth-changed', syncToken)
+    return () => {
+      window.removeEventListener('storage', syncToken)
+      window.removeEventListener('admin-auth-changed', syncToken)
+    }
+  }, [])
+
   async function loadAppointments() {
     setLoading(true)
+    setError('')
     try {
       const response = await api.get('/api/appointments', authConfig)
       setAppointments(response.data)
     } catch (requestError) {
+      if (requestError?.response?.status === 401) {
+        localStorage.removeItem(ADMIN_TOKEN_KEY)
+        window.dispatchEvent(new Event('admin-auth-changed'))
+      }
       setError(requestError?.response?.data?.message || 'No se pudieron cargar las solicitudes.')
     } finally {
       setLoading(false)
@@ -80,15 +95,14 @@ function PaymentAdminPage() {
 
   return (
     <main className="app-shell">
-      <header className="hero"><div><p className="badge">Panel Seguro</p><h1>Señas y comprobantes</h1><p className="subtitle">Revisa la transferencia y confirma las solicitudes pendientes.</p></div></header>
+      <header className="hero"><div><p className="badge">Panel Seguro</p><h1>Senias y comprobantes</h1><p className="subtitle">Revisa la transferencia y confirma las solicitudes pendientes.</p></div></header>
       <section className="panel">
         <div className="admin-header-row"><h2>Solicitudes de turnos</h2><button type="button" onClick={loadAppointments}>Actualizar</button></div>
         {loading && <p className="info">Cargando solicitudes...</p>}
         {!loading && appointments.length === 0 && <p className="info">No hay solicitudes cargadas.</p>}
         <ul className="appointment-list">
           {appointments.map((appointment) => {
-            const status = appointment.paymentStatus || 'confirmed'
-            const pending = status === 'pending'
+            const pending = (appointment.paymentStatus || 'confirmed') === 'pending'
             return <li key={appointment.id}>
               <div className="appointment-content">
                 <p className="patient">{appointment.patientName}</p>

@@ -174,7 +174,7 @@ function BookingPage() {
           </div>
           {loading ? <p className="info">Cargando datos...</p> : (
             <form onSubmit={handleSubmit} className="form-grid">
-              <label>Nombre del paciente<input name="patientName" value={form.patientName} onChange={handleChange} required /></label>
+              <label>Nombre del paciente<input type="text" name="patientName" value={form.patientName} onChange={handleChange} required /></label>
               <label>Celular del paciente<input type="tel" name="patientPhone" value={form.patientPhone} onChange={handleChange} required placeholder="Ej: +54 11 5555 5555" /></label>
               <label>Medico<select name="doctorId" value={form.doctorId} onChange={handleChange} required><option value="" disabled>Seleccionar medico</option>{doctors.map((doctor) => <option key={doctor.id} value={doctor.id}>{doctor.name} - {doctor.specialty}</option>)}</select></label>
               <div className="inline-fields">
@@ -183,7 +183,7 @@ function BookingPage() {
               </div>
               {!availabilityLoading && times.length > 0 && !availableTimes.length && <p className="info">Ese dia ya no tiene horarios disponibles.</p>}
               <label>Observaciones<textarea name="notes" value={form.notes} onChange={handleChange} rows="3" /></label>
-              <label>Comprobante de transferencia (JPG, PNG o WebP; maximo 2 MB)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleProofChange} required />{proofName && <span className="info">Archivo: {proofName}</span>}</label>
+              <label>Comprobante de transferencia (JPG, PNG o WebP; maximo 2 MB)<input key={proofName || 'empty'} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleProofChange} required />{proofName && <span className="info">Archivo: {proofName}</span>}</label>
               <button type="submit" disabled={sending || !availableTimes.length || availabilityLoading}>{sending ? 'Enviando solicitud...' : 'Enviar solicitud y comprobante'}</button>
             </form>
           )}
