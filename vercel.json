@@ -5,7 +5,9 @@
   "outputDirectory": "client/dist",
   "installCommand": "npm run install:all",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/[...all].js" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/:path*", "destination": "/api/[...all].js" },
+    { "source": "/reservas", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/:path*", "destination": "/index.html" }
   ]
 }
