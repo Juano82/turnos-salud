@@ -95,7 +95,7 @@ function PaymentAdminPage() {
 
   return (
     <main className="app-shell">
-      <header className="hero"><div><p className="badge">Panel Seguro</p><h1>Senias y comprobantes</h1><p className="subtitle">Revisa la transferencia y confirma las solicitudes pendientes.</p></div></header>
+      <header className="hero"><div><p className="badge">Panel Seguro</p><h1>Señas y comprobantes</h1><p className="subtitle">Revisa la transferencia y confirma las solicitudes pendientes.</p></div></header>
       <section className="panel">
         <div className="admin-header-row"><h2>Solicitudes de turnos</h2><button type="button" onClick={loadAppointments}>Actualizar</button></div>
         {loading && <p className="info">Cargando solicitudes...</p>}

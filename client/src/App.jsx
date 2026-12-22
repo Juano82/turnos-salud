@@ -40,7 +40,7 @@ function App() {
         {isAdminRoute && <>
           <Link to="/reservas">Reservas</Link>
           <Link to="/admin">Administracion</Link>
-          {isPaymentRoute ? <span className="active">Senias</span> : <Link to="/admin/pagos">Senias</Link>}
+          {isPaymentRoute ? <span className="active">Señas</span> : <Link to="/admin/pagos">Señas</Link>}
         </>}
         {hasAdminToken && <button type="button" className="nav-logout" onClick={handleGlobalLogout}>Cerrar sesion</button>}
       </nav>
