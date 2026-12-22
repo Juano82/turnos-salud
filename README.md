@@ -13,10 +13,10 @@ Aplicacion full stack para gestionar turnos medicos.
 
 - `client`: aplicacion React
 - `server`: API REST para turnos
+- `api/[...all].js`: API serverless para Vercel
 
-Persistencia de datos:
-
-- `server/data/store.json`: guarda administrador, medicos y turnos
+En desarrollo, `server/data/store.json` guarda administrador, medicos y turnos.
+En Vercel, la API usa memoria y `/tmp`; esos datos son temporales y pueden perderse al reiniciar o redesplegar.
 
 ## Requisitos
 
@@ -45,9 +45,12 @@ La app web queda normalmente en `http://localhost:5173`.
 ## Paginas
 
 - `/reservas`: formulario publico para pedir turnos
-- `/admin`: panel privado para ver y cancelar turnos
+- `/admin`: panel privado para gestionar turnos y medicos
+- `/admin/pagos`: revision de comprobantes y confirmacion de senias
 
-En `/admin` ahora tambien puedes:
+Al reservar, el cliente transfiere una seña de **$16.000** al alias **espacio.fono1** y adjunta un comprobante JPG, PNG o WebP de hasta 2 MB. El turno queda pendiente y ocupa el horario hasta que un administrador confirme la seña o cancele el turno. Los comprobantes se consultan desde `/admin/pagos`.
+
+En `/admin` tambien se puede:
 
 - Crear medicos
 - Asignar dias y horarios de atencion por medico
@@ -71,9 +74,11 @@ Opcionalmente puedes preconfigurar el admin en `.env` con:
 - `GET /api/health`: estado de la API
 - `GET /api/doctors`: lista de medicos
 - `GET /api/appointments/availability?doctorId=...&date=YYYY-MM-DD`: horas ya ocupadas
-- `GET /api/appointments`: lista de turnos
-- `POST /api/appointments`: crear turno
-- `DELETE /api/appointments/:id`: cancelar turno
+- `GET /api/appointments`: lista de turnos (requiere autenticacion)
+- `POST /api/appointments`: crear solicitud (incluye `paymentProof` como data URL)
+- `GET /api/appointments/:id/payment-proof`: consultar comprobante (requiere autenticacion)
+- `PUT /api/appointments/:id/confirm-payment`: confirmar seña (requiere autenticacion)
+- `DELETE /api/appointments/:id`: cancelar turno (requiere autenticacion)
 
 Endpoints admin para medicos:
 
@@ -86,10 +91,11 @@ Endpoints admin para medicos:
 ```json
 {
   "patientName": "Juan Perez",
-   "patientPhone": "+54 11 5555 5555",
+  "patientPhone": "+54 11 5555 5555",
   "doctorId": "doc-1",
-  "date": "2026-07-12",
+  "date": "2026-12-23",
   "time": "10:30",
-  "notes": "Control general"
+  "notes": "Control general",
+  "paymentProof": "data:image/jpeg;base64,..."
 }
 ```
