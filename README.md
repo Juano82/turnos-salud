@@ -62,8 +62,10 @@ En `/admin` tambien se puede:
 - Para crear la cuenta se piden: email, usuario y contrasena.
 - Si ya existe una cuenta, no se puede volver a crear: se usa `Restablecer acceso`.
 - El restablecimiento exige el email registrado y permite definir nuevo usuario y contrasena.
+- Para que el acceso sea estable en Vercel, configura `ADMIN_EMAIL`, `ADMIN_USER` y `ADMIN_PASSWORD` en **Vercel > Settings > Environment Variables** y vuelve a desplegar. No guardes la contrasena en GitHub. Usa una contrasena fuerte.
+- Cuando esas variables estan configuradas, el cambio de credenciales se hace modificando las variables en Vercel y desplegando de nuevo; `Restablecer acceso` queda deshabilitado.
 
-Opcionalmente puedes preconfigurar el admin en `.env` con:
+Opcionalmente puedes preconfigurar el admin local en `.env` con:
 
 - `ADMIN_EMAIL`
 - `ADMIN_USER`
